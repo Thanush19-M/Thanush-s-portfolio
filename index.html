@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name | Mechanical Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#0a1f3d; --paper2:#0e2a52; --line:#2b5a96; --ink:#e6f1ff;
+  --muted:#8fb0d6; --cyan:#4fe3ff; --amber:#ffb84d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace; line-height:1.65;
+  background-image:
+    linear-gradient(rgba(79,227,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(79,227,255,.07) 1px,transparent 1px),
+    linear-gradient(rgba(79,227,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(79,227,255,.03) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+}
+h1,h2,h3,.logo,.btn{font-family:'Chakra Petch',system-ui,sans-serif}
+a{color:var(--cyan)}
+:focus-visible{outline:2px dashed var(--amber);outline-offset:3px}
+
+/* progress bar */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--cyan);box-shadow:0 0 10px var(--cyan);z-index:50}
+
+/* dashboard ticker: text runs left to right */
+.ticker{overflow:hidden;background:#06152b;border-bottom:1px solid var(--line);padding:7px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;width:max-content;animation:ltr 28s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+.track span{white-space:nowrap;font-size:.8rem;letter-spacing:1.5px;color:var(--cyan);padding-right:36px}
+.track span b{color:var(--amber);font-weight:500}
+.track span i{font-style:normal;color:var(--line);padding-left:36px}
+@keyframes ltr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+/* nav */
+header{position:sticky;top:0;z-index:40}
+nav{display:flex;justify-content:space-between;align-items:center;
+  padding:14px 6vw;background:rgba(10,31,61,.9);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:1.2rem;letter-spacing:.5px}
+.logo span{color:var(--cyan)}
+nav ul{display:flex;gap:26px;list-style:none}
+nav ul a{color:var(--muted);text-decoration:none;font-size:.9rem;position:relative;padding:4px 0}
+nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--cyan);transition:width .25s}
+nav ul a:hover{color:var(--cyan)} nav ul a:hover::after{width:100%}
+
+section{padding:90px 6vw;max-width:1200px;margin:auto}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:40px;max-width:60ch}
+.rule{height:1px;background:linear-gradient(90deg,var(--cyan),transparent);margin-bottom:28px;width:min(420px,100%)}
+
+/* techy button: corner brackets + glow + fill sweep */
+.btn{position:relative;display:inline-block;padding:13px 28px;color:var(--cyan);text-decoration:none;
+  font-weight:600;letter-spacing:.5px;background:transparent;border:1px solid var(--line);cursor:pointer;
+  font-size:1rem;overflow:hidden;z-index:0;transition:color .3s,box-shadow .3s,transform .15s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--cyan);transform:translateX(-101%);
+  transition:transform .35s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn::after{content:"";position:absolute;inset:-1px;pointer-events:none;
+  background:
+   linear-gradient(var(--amber),var(--amber)) top left/10px 2px no-repeat,
+   linear-gradient(var(--amber),var(--amber)) top left/2px 10px no-repeat,
+   linear-gradient(var(--amber),var(--amber)) bottom right/10px 2px no-repeat,
+   linear-gradient(var(--amber),var(--amber)) bottom right/2px 10px no-repeat;
+  transition:inset .25s}
+.btn:hover{color:var(--paper);box-shadow:0 0 22px rgba(79,227,255,.55);transform:translateY(-2px)}
+.btn:hover::before{transform:translateX(0)}
+.btn:hover::after{inset:5px}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.alt{color:var(--ink)}
+
+/* hero */
+#home{min-height:88vh;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.tag{color:var(--amber);font-size:.9rem;margin-bottom:14px}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;margin-bottom:18px}
+h1 em{font-style:normal;color:var(--cyan)}
+.lead{color:var(--muted);max-width:52ch;margin-bottom:30px}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.social{margin-top:30px;display:flex;gap:22px;flex-wrap:wrap}
+.social a{color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--line)}
+.social a:hover{color:var(--cyan);border-color:var(--cyan)}
+.drawing{position:relative;aspect-ratio:1;max-width:460px;margin:auto;width:100%}
+.drawing svg{width:100%;height:100%;overflow:visible}
+.gear-big{transform-origin:200px 200px;animation:spin 40s linear infinite}
+.gear-small{transform-origin:318px 118px;animation:spin 18.5s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dim{stroke:var(--amber);stroke-width:1;fill:none}
+.dimtxt{fill:var(--amber);font:11px 'IBM Plex Mono',monospace}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:28px}
+.card{position:relative;background:var(--paper2);border:1px solid var(--line);padding:26px 22px 22px;
+  transition:border-color .25s,box-shadow .25s,transform .25s}
+.card::before{content:"";position:absolute;top:10px;left:22px;right:22px;height:1px;
+  background:repeating-linear-gradient(90deg,var(--amber) 0 6px,transparent 6px 10px);opacity:.6}
+.card:hover{border-color:var(--cyan);box-shadow:0 0 24px rgba(79,227,255,.25);transform:translateY(-4px)}
+.card h3{margin:10px 0 8px;font-size:1.2rem}
+.card p{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips span{font-size:.75rem;border:1px solid var(--line);padding:2px 9px;color:var(--cyan)}
+.card a.more{font-size:.9rem}
+
+/* certificates */
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.cert{background:var(--paper2);border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--ink);
+  font:inherit;padding:0;transition:border-color .25s,box-shadow .25s}
+.cert:hover{border-color:var(--cyan);box-shadow:0 0 20px rgba(79,227,255,.3)}
+.cert .thumb{aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;color:var(--muted);
+  background:repeating-linear-gradient(45deg,rgba(79,227,255,.06) 0 8px,transparent 8px 16px);font-size:.8rem}
+.cert img{width:100%;height:100%;object-fit:cover;display:block}
+.cert .meta{padding:12px 14px;border-top:1px solid var(--line)}
+.cert .meta b{display:block;font-family:'Chakra Petch',sans-serif;font-weight:600}
+.cert .meta small{color:var(--muted)}
+#lightbox{position:fixed;inset:0;background:rgba(4,12,26,.92);display:none;place-items:center;z-index:60;padding:4vw}
+#lightbox.open{display:grid}
+#lightbox img{max-width:100%;max-height:80vh;border:1px solid var(--cyan);box-shadow:0 0 40px rgba(79,227,255,.35)}
+#lightbox p{text-align:center;margin-top:12px;color:var(--muted)}
+#lightbox .x{position:absolute;top:18px;right:24px}
+
+/* resume */
+.resume-box{border:1px solid var(--line);background:var(--paper2);padding:14px}
+.resume-box iframe{width:100%;height:620px;border:0;background:#fff;display:block;margin-bottom:16px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+form{display:grid;gap:16px}
+label{font-size:.85rem;color:var(--muted)}
+input,textarea{width:100%;margin-top:6px;background:var(--paper2);border:1px solid var(--line);color:var(--ink);
+  padding:12px;font:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 14px rgba(79,227,255,.3)}
+textarea{min-height:130px;resize:vertical}
+.links{display:grid;gap:16px;align-content:start}
+.links a{display:block;padding:16px 18px;border:1px solid var(--line);background:var(--paper2);text-decoration:none;color:var(--ink);
+  transition:border-color .25s,padding-left .25s}
+.links a:hover{border-color:var(--cyan);padding-left:28px;color:var(--cyan)}
+.links small{display:block;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:34px 6vw;border-top:1px solid var(--line);font-size:.85rem}
+
+@media(max-width:820px){
+  #home,.contact{grid-template-columns:1fr}
+  nav ul{gap:14px} nav ul a{font-size:.8rem}
+  .drawing{max-width:320px}
+}
+@media(max-width:560px){nav ul li:nth-child(n+4){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<header>
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+<nav>
+  <a class="logo" href="#home" style="text-decoration:none;color:inherit">YOUR<span>.</span>NAME</a>
+  <ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home">
+  <div>
+    <p class="tag">Mechanical Engineering | KPRIET, Coimbatore</p>
+    <h1>I design, analyse and <em>build</em> machines.</h1>
+    <p class="lead">Third-year mechanical engineering student focused on CAD, simulation and manufacturing. Browse my projects, certificates and resume below.</p>
+    <div class="row">
+      <a class="btn" href="#projects">View projects</a>
+      <a class="btn alt" href="resume.pdf" download>Download resume</a>
+    </div>
+    <div class="social">
+      <a href="https://www.linkedin.com/in/your-linkedin-id" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/your-github-username" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:you@example.com">Email</a>
+    </div>
+  </div>
+
+  <!-- meshing gears drawn like a technical drawing -->
+  <div class="drawing" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <g stroke="#2b5a96" stroke-width="1" stroke-dasharray="10 4 2 4" fill="none">
+        <line x1="200" y1="20" x2="200" y2="380"/><line x1="20" y1="200" x2="380" y2="200"/>
+      </g>
+      <g class="gear-big"><path id="g1" fill="rgba(79,227,255,.08)" stroke="#4fe3ff" stroke-width="2"/><circle cx="200" cy="200" r="30" fill="none" stroke="#4fe3ff" stroke-width="2"/><circle cx="200" cy="200" r="6" fill="#4fe3ff"/></g>
+      <g class="gear-small"><path id="g2" fill="rgba(255,184,77,.08)" stroke="#ffb84d" stroke-width="2"/><circle cx="318" cy="118" r="12" fill="none" stroke="#ffb84d" stroke-width="2"/></g>
+      <path class="dim" d="M80 362H320M80 354V370M320 354V370"/>
+      <text class="dimtxt" x="200" y="355" text-anchor="middle">&#8960; 240.00</text>
+      <path class="dim" d="M366 80V320M358 80H374M358 320H374"/>
+      <text class="dimtxt" x="352" y="205" transform="rotate(-90 352 205)" text-anchor="middle">R 120</text>
+    </svg>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2><div class="rule"></div>
+  <p class="sub">Edit the list in the script at the bottom of this file to add your own projects.</p>
+  <div class="grid" id="projectGrid"></div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <h2>Certificates</h2><div class="rule"></div>
+  <p class="sub">Click any certificate to view it full size.</p>
+  <div class="certs" id="certGrid"></div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <h2>Resume</h2><div class="rule"></div>
+  <p class="sub">Put your file in the same folder and name it resume.pdf.</p>
+  <div class="resume-box">
+    <iframe src="resume.pdf" title="My resume"></iframe>
+    <a class="btn" href="resume.pdf" download>Download resume</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact</h2><div class="rule"></div>
+  <p class="sub">Open to internships and project collaborations.</p>
+  <div class="contact">
+    <form id="mailForm">
+      <label>Your name<input name="name" required></label>
+      <label>Your email<input type="email" name="email" required></label>
+      <label>Message<textarea name="msg" required></textarea></label>
+      <button class="btn" type="submit">Send message</button>
+    </form>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/your-linkedin-id" target="_blank" rel="noopener">LinkedIn<small>Connect with me</small></a>
+      <a href="https://github.com/your-github-username" target="_blank" rel="noopener">GitHub<small>See my code and files</small></a>
+      <a href="mailto:you@example.com">you@example.com<small>Write to me directly</small></a>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 Your Name. Mechanical Engineering, KPRIET.</footer>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Certificate viewer">
+  <button class="btn x" id="closeBox">Close</button>
+  <div><img id="boxImg" alt=""><p id="boxCap"></p></div>
+</div>
+
+<script>
+/* ====== EDIT YOUR CONTENT HERE ====== */
+const projects = [
+  {title:"Project name one", desc:"Two lines on what you built, the problem it solves and your role.", tools:["SolidWorks","ANSYS"], link:"https://github.com/your-github-username/project-one"},
+  {title:"Project name two", desc:"Describe the design, analysis or fabrication work you did.", tools:["AutoCAD","3D printing"], link:""},
+  {title:"Project name three", desc:"Add results such as weight saved, stress reduced or cost cut.", tools:["MATLAB","Fusion 360"], link:""}
+];
+const certificates = [
+  {title:"Certificate title", issuer:"Issued by", img:"certificates/cert1.jpg"},
+  {title:"Certificate title", issuer:"Issued by", img:"certificates/cert2.jpg"},
+  {title:"Certificate title", issuer:"Issued by", img:"certificates/cert3.jpg"}
+];
+/* ==================================== */
+
+// top ticker: edit the items below, then it repeats itself automatically
+const tickerItems = ["<b>YOUR NAME</b>","MECHANICAL ENGINEER","KPRIET, COIMBATORE","CAD","FEA","DESIGN","MANUFACTURING","OPEN TO INTERNSHIPS"];
+const oneSet = tickerItems.map(t=>`<span>${t}<i>//</i></span>`).join("");
+document.getElementById("track").innerHTML = oneSet.repeat(4);   // two equal halves make the loop seamless on wide screens
+
+// gear outline generator
+function gear(cx,cy,r,teeth,depth,phase){
+  const pts=[],n=teeth*4;
+  for(let i=0;i<n;i++){
+    const a=(i/n)*Math.PI*2+phase, hi=(i%4===1||i%4===2);
+    const rad=hi?r+depth:r;
+    pts.push((cx+rad*Math.cos(a)).toFixed(1)+","+(cy+rad*Math.sin(a)).toFixed(1));
+  }
+  return "M"+pts.join("L")+"Z";
+}
+document.getElementById("g1").setAttribute("d",gear(200,200,100,20,14,0));
+document.getElementById("g2").setAttribute("d",gear(318,118,38,8,9,Math.PI/16));
+
+// projects
+document.getElementById("projectGrid").innerHTML = projects.map(p=>`
+  <article class="card">
+    <h3>${p.title}</h3><p>${p.desc}</p>
+    <div class="chips">${p.tools.map(t=>`<span>${t}</span>`).join("")}</div>
+    ${p.link?`<a class="more" href="${p.link}" target="_blank" rel="noopener">View project</a>`:""}
+  </article>`).join("");
+
+// certificates + lightbox
+const box=document.getElementById("lightbox"),boxImg=document.getElementById("boxImg"),boxCap=document.getElementById("boxCap");
+document.getElementById("certGrid").innerHTML = certificates.map((c,i)=>`
+  <button class="cert" data-i="${i}">
+    <div class="thumb"><img src="${c.img}" alt="${c.title}" onerror="this.remove()">Add image</div>
+    <div class="meta"><b>${c.title}</b><small>${c.issuer}</small></div>
+  </button>`).join("");
+document.querySelectorAll(".cert").forEach(b=>b.onclick=()=>{
+  const c=certificates[b.dataset.i];
+  boxImg.src=c.img; boxImg.alt=c.title; boxCap.textContent=c.title+" | "+c.issuer; box.classList.add("open");
+});
+const closeBox=()=>box.classList.remove("open");
+document.getElementById("closeBox").onclick=closeBox;
+box.onclick=e=>{if(e.target===box)closeBox()};
+addEventListener("keydown",e=>{if(e.key==="Escape")closeBox()});
+
+// contact form opens the visitor's email app
+document.getElementById("mailForm").onsubmit=e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  location.href="mailto:you@example.com?subject="+encodeURIComponent("Portfolio message from "+f.get("name"))+
+    "&body="+encodeURIComponent(f.get("msg")+"\n\nReply to: "+f.get("email"));
+};
+
+// scroll progress
+addEventListener("scroll",()=>{
+  const h=document.documentElement;
+  document.getElementById("bar").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+});
+</script>
+</body>
+</html>
